@@ -308,6 +308,21 @@ The package root is the plugin: `index.js` is the host half (it serves the datas
 the folder reader), `client.js` is the built client half, `cordis.patch.yml` mounts it into
 the Web UI.
 
+### Compatibility
+
+Verified on DeepSeek Harness **0.4.0-rc.1** (and earlier 0.2.x releases). The plugin uses
+stable Harness surfaces only:
+
+- host: `webServer.register`, `llm.listProviders` / `llm.listModels` / `llm.stream`,
+  `agentDefaultModel.currentSelection`;
+- stream chunks: `text-delta` (`text`) and `finish` (`reason`);
+- client: the `sidebar.panellist` and `main` slots from `@deepseek-ai/dsh-client-ui-slots`.
+
+`engines.dsh` is deliberately left unset: a plugin with no `engines.dsh` declaration loads
+on any Harness version, whereas an upper bound would break existing installations on upgrade.
+The 0.4.0 migration notes (Cordis associated-service colons and event options, client
+commands, LLM type-map declarations) do not touch any of the above.
+
 From npm:
 
 ```bash
